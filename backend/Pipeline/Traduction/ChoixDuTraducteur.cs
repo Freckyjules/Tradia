@@ -1,4 +1,5 @@
 using Tradia.Pipeline.Abstractions;
+using Tradia.Pipeline.Traduction.Moteurs.ClaudeCli;
 using Tradia.Pipeline.Traduction.Moteurs.Nllb;
 using Tradia.Pipeline.Traduction.Moteurs.OpusMt;
 
@@ -50,7 +51,11 @@ namespace Tradia.Pipeline.Traduction
             this.moteurs = new Dictionary<MoteurDeTraduction, Func<ITraducteur>>
             {
                 { MoteurDeTraduction.OpusMt, () => new TraductionOpusMt(LocalisateurDeModele.Localiser("opusMt")) },
-                { MoteurDeTraduction.Nllb, () => new TraductionNllb(LocalisateurDeModele.Localiser("nllb")) }
+                { MoteurDeTraduction.Nllb, () => new TraductionNllb(LocalisateurDeModele.Localiser("nllb")) },
+                {
+                    MoteurDeTraduction.ClaudeCli,
+                    () => new TraductionClaudeCli(new LanceurDeClaudeParProcessus(LocalisateurDeModele.Localiser("claude")))
+                }
             };
         }
 

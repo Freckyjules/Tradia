@@ -19,15 +19,16 @@ namespace Tradia.PipelineTests.Traduction
     public class ChoixDuTraducteurTests
     {
         /// <summary>
-        /// Les deux moteurs écrits sont proposés.
+        /// Les trois moteurs écrits sont proposés.
         /// </summary>
         [Fact]
-        public void Moteurs_ContiennentLesDeuxMoteursConnus()
+        public void Moteurs_ContiennentLesTroisMoteursConnus()
         {
             ChoixDuTraducteur choix = new ChoixDuTraducteur();
 
             Assert.Contains(MoteurDeTraduction.OpusMt, choix.Moteurs);
             Assert.Contains(MoteurDeTraduction.Nllb, choix.Moteurs);
+            Assert.Contains(MoteurDeTraduction.ClaudeCli, choix.Moteurs);
         }
 
         /// <summary>

@@ -1,5 +1,6 @@
 {
   "detecteur": null,
   "opusMt": null,
-  "nllb": null
+  "nllb": null,
+  "claude": null
 }

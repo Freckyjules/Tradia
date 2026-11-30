@@ -56,6 +56,7 @@ namespace Tradia.PipelineTests.Traduction
         [Theory]
         [InlineData(MoteurDeTraduction.OpusMt)]
         [InlineData(MoteurDeTraduction.Nllb)]
+        [InlineData(MoteurDeTraduction.ClaudeCli)]
         public async Task Traduire_ApresLectureEtOrdre_AfficheLeDialogue(MoteurDeTraduction moteur)
         {
             // Cette édition est retournée : elle se lit de gauche à droite.
