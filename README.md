@@ -258,6 +258,17 @@ Le site est alors sur <http://localhost:4200>. En développement, le front
 redirige ses appels `/api/…` vers l'API (`http://localhost:5138`) grâce à
 `frontend/proxy.conf.json` ; la page d'accueil indique si l'API est bien jointe.
 
+#### Où sont rangées les données
+
+- **Les données** (comptes, mangas, tomes, traductions) sont dans la base SQLite
+  `backend/Tradia.Api/tradia.db`, dont le chemin est la clé
+  `ConnectionStrings:Tradia`.
+- **Les images** (pages, couvertures) sont des fichiers, jamais dans la base : elle
+  ne garde que leur chemin, relatif à un dossier racine. Ce dossier est la clé
+  `Storage:RootPath` de `appsettings.json` (`storage`, dans le dossier de lancement
+  de l'API, non versionné par défaut). Pour le déplacer, changer cette clé, ou
+  définir la variable d'environnement `Storage__RootPath`.
+
 ## Tests
 
 ```bash

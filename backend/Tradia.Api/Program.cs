@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Tradia.Application.Interfaces;
 using Tradia.Application.Services;
 using Tradia.Domain.Repositories;
 using Tradia.Infrastructure.Data;
 using Tradia.Infrastructure.Repositories;
 using Tradia.Infrastructure.Security;
+using Tradia.Infrastructure.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +20,14 @@ builder.Services.AddDbContext<TradiaDbContext>(options =>
 builder.Services.AddScoped<IUserRepository, EfUserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddSingleton<IPasswordHasher, IdentityPasswordHasher>();
+
+// Les images vivent sur disque, sous Storage:RootPath ; la base n'en garde que les chemins.
+// La section est vérifiée au démarrage : un dossier manquant échoue tout de suite.
+builder.Services.AddOptions<StorageOptions>()
+    .Bind(builder.Configuration.GetSection(StorageOptions.SectionName))
+    .ValidateOnStart();
+builder.Services.AddSingleton<IValidateOptions<StorageOptions>, StorageOptionsValidator>();
+builder.Services.AddSingleton<IImageStorage, DiskImageStorage>();
 
 // Connexion par cookie : l'API et le front sont sur la même origine (/api), et le
 // navigateur renvoie le cookie tout seul. HttpOnly le rend illisible par le JavaScript.

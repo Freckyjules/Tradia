@@ -23,4 +23,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Tradia.Domain\Tradia.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -89,7 +89,10 @@ secrets.json
 # Scans importes, images nettoyees (inpainting) et rendus finaux sont des
 # donnees de run, jamais du code source.
 ###############################################################################
-storage/
+# Ancres : un « storage/ » nu cacherait aussi les dossiers de code « Storage/ »
+# (Tradia.Infrastructure/Storage), Git ne distinguant pas la casse sous Windows.
+/storage/
+/backend/Tradia.Api/storage/
 uploads/
 media/
 output/
