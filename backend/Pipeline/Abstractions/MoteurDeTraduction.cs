@@ -28,6 +28,13 @@ namespace Tradia.Pipeline.Abstractions
         /// le temps d'OPUS-MT par bulle, pour sept gigaoctets de modèle — mais il rend
         /// un français plus fidèle et digère le texte tout en majuscules sans aide.
         /// </summary>
-        Nllb
+        Nllb,
+
+        /// <summary>
+        /// Claude, appelé par la ligne de commande <c>claude -p</c> avec l'abonnement
+        /// de la machine. Rien ne tourne en local, mais il faut être connecté : il
+        /// traduit toute la planche d'un coup et tient compte du dialogue.
+        /// </summary>
+        ClaudeCli
     }
 }

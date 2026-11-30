@@ -56,6 +56,7 @@ namespace Tradia.PipelineTests.Orchestration
         [Theory]
         [InlineData(MoteurDeTraduction.OpusMt)]
         [InlineData(MoteurDeTraduction.Nllb)]
+        [InlineData(MoteurDeTraduction.ClaudeCli)]
         public async Task TraiterAsync_SurUnePlancheBrute_DonneLImageComposeeAVoir(MoteurDeTraduction moteur)
         {
             // Cette édition est retournée : elle se lit de gauche à droite.
